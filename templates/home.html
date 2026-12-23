@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Turn a meeting into work</h1>
+<p class="small">You talk it through. We write it down. Nothing is sent until you say so.</p>
+<form method="post" action="/meetings" enctype="multipart/form-data" class="card">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <label>Meeting name <input name="title"></label>
+  <label>Recording (mp3, m4a, wav... up to 25 MB)
+    <input type="file" name="recording" accept="audio/*,video/mp4,video/webm"></label>
+  <label>...or paste the transcript <textarea name="transcript" rows="8"></textarea></label>
+  <p class="small">Only upload meetings where people agreed to be recorded.</p>
+  <button>Continue</button>
+</form>
+
+<h2>Past meetings</h2>
+{% for meeting in meetings %}
+  <a class="card" href="/meetings/{{ meeting.id }}">
+    <strong>{{ meeting.title }}</strong>
+    <span class="small">{{ meeting.created }}</span>
+  </a>
+{% else %}
+  <p class="small">No meetings yet. Your first one will show up here.</p>
+{% endfor %}
+{% endblock %}

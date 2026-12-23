@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ meeting.title }}</h1>
+
+<h2>Step 1: check the transcript</h2>
+<form method="post" action="/meetings/{{ meeting.id }}/tickets" class="card">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <textarea name="transcript" rows="10" aria-label="Transcript">{{ meeting.transcript }}</textarea>
+  <button>Looks right, make tickets</button>
+</form>
+
+<h2>Step 2: review the tickets</h2>
+{% for ticket in tickets %}
+  <a class="card" href="/tickets/{{ ticket.id }}">
+    <strong>{{ ticket.title }}</strong>
+    <span class="badge">{{ ticket.status }}</span>
+    {% if ticket.simple %}<span class="badge">looks simple</span>{% endif %}
+  </a>
+{% else %}
+  <p class="small">No tickets yet. Check the transcript, then press the button.</p>
+{% endfor %}
+{% endblock %}

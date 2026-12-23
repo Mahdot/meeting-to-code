@@ -1,0 +1,137 @@
+/* The look of Meeting-to-Code: a calm, dark forest green.
+   Want different colours? Change them here once and the whole app follows. */
+
+:root {
+  --background: #0c1a14;   /* deep forest */
+  --card: #132a20;         /* one shade lighter, for boxes */
+  --line: #25483a;         /* soft borders */
+  --text: #e8f1ea;         /* off-white, easier on the eyes than pure white */
+  --soft-text: #9fbcab;
+  --leaf: #7fd6a2;         /* the accent colour */
+  --leaf-bright: #a2e9bd;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  font: 16px/1.6 system-ui, sans-serif;
+  /* a faint green glow at the top, like light through trees */
+  background: radial-gradient(900px 400px at 50% -100px, #1d4634, transparent) no-repeat,
+              var(--background);
+  color-scheme: dark;      /* dark checkboxes and scrollbars too */
+}
+
+main { max-width: 720px; margin: 0 auto; padding: 24px 18px 60px; }
+
+.logo { display: inline-block; margin-bottom: 18px; color: var(--leaf);
+  font-weight: 700; text-decoration: none; letter-spacing: 0.3px; }
+
+/* a serif font on headings feels a bit like a notebook */
+h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; line-height: 1.25; }
+h1 { font-size: 2rem; margin: 8px 0 18px; }
+h2 { font-size: 1.3rem; margin: 34px 0 12px; }
+
+a { color: var(--leaf); }
+
+/* ---------- boxes ---------- */
+
+.card {
+  display: block;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 18px 20px;
+  margin: 14px 0;
+}
+
+/* cards you can click lift up a tiny bit */
+a.card { color: var(--text); text-decoration: none; transition: transform 0.15s, border-color 0.15s; }
+a.card:hover { transform: translateY(-2px); border-color: var(--leaf); }
+a.card strong { display: block; }
+
+/* ---------- forms ---------- */
+
+label { display: block; margin: 14px 0; font-weight: 600; }
+
+input:not([type=checkbox]), textarea {
+  display: block;
+  box-sizing: border-box;   /* padding won't push it wider than the card */
+  width: 100%;
+  margin-top: 6px;
+  padding: 11px 13px;
+  color: var(--text);
+  background: #0e211a;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 400;
+}
+
+/* make it obvious where you are, great for keyboard users */
+:focus-visible { outline: 3px solid var(--leaf-bright); outline-offset: 2px; }
+
+.tick { font-weight: 400; }
+input[type=checkbox] { accent-color: var(--leaf); }
+
+button {
+  background: var(--leaf);
+  color: #08150f;
+  border: 1px solid var(--leaf);
+  border-radius: 999px;     /* fully rounded ends */
+  padding: 11px 22px;
+  margin: 8px 0;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+button:hover { background: var(--leaf-bright); }
+button:disabled { opacity: 0.6; cursor: wait; }
+
+/* the "are you sure you want this" buttons stay quiet */
+button.quiet { background: transparent; color: var(--soft-text); border-color: var(--line); }
+button.quiet:hover { color: var(--text); border-color: var(--soft-text); }
+
+/* ---------- little extras ---------- */
+
+.small { color: var(--soft-text); font-size: 14px; font-weight: 400; }
+
+.badge {
+  display: inline-block;
+  padding: 1px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--leaf);
+  font-size: 13px;
+}
+
+.note, .error { padding: 11px 15px; border-radius: 10px; }
+.note { background: #2c2a15; color: #f0e2a6; }
+.error { background: #3a1c1c; color: #ffc4bd; }
+
+.pre { white-space: pre-wrap; }
+blockquote { margin: 0 0 16px; padding-left: 14px; border-left: 3px solid var(--leaf);
+  color: var(--soft-text); font-style: italic; }
+
+/* the code changes: green was added, red was removed */
+pre { background: #081510; border: 1px solid var(--line); border-radius: 10px;
+  padding: 14px; overflow-x: auto; font-size: 13px; }
+.added { color: #a6f0b8; background: #143d28; }
+.removed { color: #ffbcb5; background: #401f20; }
+
+/* some people get dizzy from movement, so we respect their setting */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+
+/* the "Choose file" button, so it matches everything else */
+input[type=file]::file-selector-button {
+  margin-right: 12px;
+  padding: 6px 14px;
+  color: var(--leaf);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font: inherit;
+  cursor: pointer;
+}

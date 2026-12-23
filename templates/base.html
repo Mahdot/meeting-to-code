@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meeting-to-Code</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<main>
+  <a class="logo" href="/">🌿 Meeting-to-Code</a>
+
+  {% if not has_ai or not has_github %}
+    <p class="note">Practice mode:
+      {% if not has_ai %}no Claude key (only TODO: lines become tickets).{% endif %}
+      {% if not has_github %}No GitHub settings (nothing is sent to GitHub).{% endif %}
+    </p>
+  {% endif %}
+
+  {% for message in get_flashed_messages() %}
+    <p class="error" role="alert">{{ message }}</p>
+  {% endfor %}
+
+  {% block content %}{% endblock %}
+</main>
+<script>
+  // Slow buttons: show that we're working and stop double clicks.
+  document.querySelectorAll("form").forEach(form => {
+    form.addEventListener("submit", () => {
+      const button = form.querySelector("button");
+      if (button) { button.disabled = true; button.textContent = "Working..."; }
+    });
+  });
+</script>
+</body>
+</html>

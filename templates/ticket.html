@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block content %}
+<p><a href="/meetings/{{ ticket.meeting_id }}">Back to the meeting</a></p>
+<h1>{{ ticket.title }}</h1>
+{% if ticket.quote %}<blockquote>{{ ticket.quote }}</blockquote>{% endif %}
+{% if ticket.note %}<p class="note">{{ ticket.note }}</p>{% endif %}
+{% if ticket.issue_url %}<p><a href="{{ ticket.issue_url }}">Issue #{{ ticket.issue_number }}</a></p>{% endif %}
+
+{% if ticket.status == "new" %}
+  <form method="post" action="/tickets/{{ ticket.id }}/approve" class="card">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <label>Title <input name="title" value="{{ ticket.title }}" required></label>
+    <label>Description <textarea name="body" rows="8" required>{{ ticket.body }}</textarea></label>
+    <label class="tick"><input type="checkbox" name="simple" {% if ticket.simple %}checked{% endif %}>
+      Simple enough to draft code for</label>
+    {% if has_github %}<p class="small">This creates a real issue in {{ repo }}.</p>{% endif %}
+    <button>Approve ticket</button>
+  </form>
+  <form method="post" action="/tickets/{{ ticket.id }}/reject">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <button class="quiet">Reject</button>
+  </form>
+{% else %}
+  <p class="card pre">{{ ticket.body }}</p>
+{% endif %}
+
+{% if ticket.status == "approved" and ticket.simple %}
+  <form method="post" action="/tickets/{{ ticket.id }}/draft">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <p class="small">This can take a few minutes. It changes nothing on GitHub.</p>
+    <button>Draft the code</button>
+  </form>
+{% endif %}
+
+{% if draft %}
+  <h2>Suggested change</h2>
+  <p>{{ draft.summary }}</p>
+  {% for file in draft.files %}
+    <h3>{{ file.path }}</h3>
+    <pre>{% for line in file.diff.split("\n") %}<span class="{% if line.startswith('+') %}added{% elif line.startswith('-') %}removed{% endif %}">{{ line }}</span>
+{% endfor %}</pre>
+  {% endfor %}
+{% endif %}
+
+{% if ticket.status == "drafted" %}
+  <p class="note">Read every line. Your repository's automatic checks may run this code.</p>
+  <form method="post" action="/tickets/{{ ticket.id }}/pull-request">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <input type="hidden" name="draft_id" value="{{ draft.id }}">
+    <button>Approve and open pull request</button>
+  </form>
+  <form method="post" action="/tickets/{{ ticket.id }}/discard">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <button class="quiet">Throw this draft away</button>
+  </form>
+{% endif %}
+
+{% if ticket.pr_url %}<p><a href="{{ ticket.pr_url }}">Open the pull request</a></p>{% endif %}
+<p><span class="badge">{{ ticket.status }}</span></p>
+{% endblock %}

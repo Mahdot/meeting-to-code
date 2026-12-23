@@ -1,0 +1,4 @@
+Sam: The signup button says "Sumbit". That looks bad.
+Ana: Agreed. TODO: fix the "Sumbit" typo on the signup button
+Sam: People also keep asking for dark mode, but that's a bigger job.
+Ana: TODO: plan a dark mode setting
